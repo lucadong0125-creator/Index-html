@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUCA | Footballer</title>
+
+  <!-- =============================
+       EASY-TO-EDIT USER SETTINGS
+       ============================= -->
+  <script>
+    const USER_PROFILE = {
+      name: "LUCA",
+      title: "Footballer",
+      position: "Attacking Midfielder",
+      club: "Your Club Name",
+      bio: "Passionate footballer focused on speed, vision, and winning mentality.",
+      instagram: "https://instagram.com/yourprofile",
+      email: "youremail@example.com"
+    };
+  </script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --yellow: #FFD60A;
+      --orange: #FF8800;
+      --red: #E63946;
+      --dark: #0f0f0f;
+      --light: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1a1a1a, #000);
+      color: var(--light);
+      overflow-x: hidden;
+    }
+
+    /* =============================
+       HERO SECTION
+       ============================= */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, var(--yellow), var(--orange), var(--red));
+      opacity: 0.15;
+      animation: gradientShift 8s infinite alternate;
+    }
+
+    @keyframes gradientShift {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(30deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 40px;
+      animation: fadeUp 1.5s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 700;
+      background: linear-gradient(to right, var(--yellow), var(--orange), var(--red));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px rgba(255,200,0,0.3); }
+      to { text-shadow: 0 0 25px rgba(255,80,0,0.6); }
+    }
+
+    h2 {
+      margin-top: 10px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: var(--yellow);
+    }
+
+    p {
+      max-width: 600px;
+      margin: 25px auto;
+      line-height: 1.7;
+      opacity: 0.9;
+    }
+
+    /* =============================
+       BUTTONS
+       ============================= */
+    .buttons {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #000;
+      background: linear-gradient(135deg, var(--yellow), var(--orange));
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 30px rgba(255,136,0,0.4);
+    }
+
+    /* =============================
+       FLOATING FOOTBALL ANIMATION
+       ============================= */
+    .ball {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, #ccc);
+      animation: floatBall 6s ease-in-out infinite;
+      right: 10%;
+      bottom: 15%;
+      opacity: 0.7;
+    }
+
+    @keyframes floatBall {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-40px) rotate(180deg); }
+      100% { transform: translateY(0) rotate(360deg); }
+    }
+
+    /* =============================
+       FOOTER
+       ============================= */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      background: #000;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1 id="name"></h1>
+      <h2 id="title"></h2>
+      <p id="bio"></p>
+
+      <div class="buttons">
+        <a id="instagram" class="btn" target="_blank">Instagram</a>
+        <a id="email" class="btn">Contact Me</a>
+      </div>
+    </div>
+
+    <div class="ball"></div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> <span id="footerName"></span> · All Rights Reserved
+  </footer>
+
+  <!-- =============================
+       DYNAMIC CONTENT SCRIPT
+       ============================= -->
+  <script>
+    document.getElementById("name").textContent = USER_PROFILE.name;
+    document
